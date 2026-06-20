@@ -3,8 +3,8 @@ Contributors: villatheme, mrt3vn
 Donate link: http://www.villatheme.com/donate
 Tags: woocommerce reviews, virtual, reviews, virtual reviews, virtuals comment
 Requires at least: 5.0
-Tested up to: 6.9
-WC tested up to: 10.4
+Tested up to: 7.0
+WC tested up to: 10.8
 Requires PHP: 7.0
 Stable tag: trunk
 License: GPL v2 or later
@@ -38,7 +38,7 @@ Faview enhances your WooCommerce review system with smart features that make lea
 
 - Select an icon for the label.
 
-- Customize its appearance to align with your store’s branding, including icon color, text color, and background color.
+- Customize its appearance to align with your store's branding, including icon color, text color, and background color.
 
 ###Boost customer engagement and simplify the review process with Faview!
 
@@ -72,7 +72,7 @@ Faview enhances your WooCommerce review system with smart features that make lea
 
 [Checkout Upsell Funnel for WooCommerce](https://wordpress.org/plugins/checkout-upsell-funnel-for-woo/)
 
-[ChinaDS – Tmall-Taobao Dropshipping for WooCommerce](https://wordpress.org/plugins/chinads-dropshipping-taobao-woocommerce/)
+[ChinaDS - Tmall-Taobao Dropshipping for WooCommerce](https://wordpress.org/plugins/chinads-dropshipping-taobao-woocommerce/)
 
 [Clear Autoptimize Cache Automatically](https://wordpress.org/plugins/clear-autoptimize-cache-automatically/)
 
@@ -142,7 +142,7 @@ Faview enhances your WooCommerce review system with smart features that make lea
 
 [Sales Countdown Timer](https://wordpress.org/plugins/sales-countdown-timer/)
 
-[SUBRE – Product Subscription for WooCommerce - Recurring Payments](https://wordpress.org/plugins/subre-product-subscription-for-woo/)
+[SUBRE - Product Subscription for WooCommerce - Recurring Payments](https://wordpress.org/plugins/subre-product-subscription-for-woo/)
 
 [Suggestion Engine for WooCommerce](https://wordpress.org/plugins/woo-suggestion-engine/)
 
@@ -160,7 +160,7 @@ Faview enhances your WooCommerce review system with smart features that make lea
 
 [W2S - Migrate WooCommerce to Shopify](https://wordpress.org/plugins/w2s-migrate-woo-to-shopify/)
 
-[WebPOS – Point of Sale for WooCommerce](https://wordpress.org/plugins/webpos-point-of-sale-for-woocommerce/)
+[WebPOS - Point of Sale for WooCommerce](https://wordpress.org/plugins/webpos-point-of-sale-for-woocommerce/)
 
 [WPBulky - WordPress Bulk Edit Post Types](https://wordpress.org/plugins/wpbulky-wp-bulk-edit-post-types/)
 
@@ -187,9 +187,12 @@ Faview enhances your WooCommerce review system with smart features that make lea
 2. After adding review
 
 == Changelog ==
+/**2.0.3 - 2026.06.20**/
+- Updated: VillaTheme support
+
 /**2.0.2 - 2026.01.20**/
-– Updated: Compatible with WP 6.9 and WC 10.4
-– Updated: Update support class
+- Updated: Compatible with WP 6.9 and WC 10.4
+- Updated: Update support class
 
 /**2.0.1 - 2025.09.26**/
 - Updated: Remove unused filter
@@ -203,27 +206,27 @@ Faview enhances your WooCommerce review system with smart features that make lea
 - Updated: VillaTheme support
 
 /**1.2.17 - 2024.11.23**/
-– Updated: Compatible with WP 6.7 and WC 9.4
-– Updated: Update support class
+- Updated: Compatible with WP 6.7 and WC 9.4
+- Updated: Update support class
 
 /**1.2.16 - 2024.06.17**/
-– Updated: Compatible with WC 8.9
+- Updated: Compatible with WC 8.9
 
 /**1.2.15 - 2024.04.13**/
-– Updated: Compatible with WP 6.5 and  WC 8.7
-– Updated: Update support class
+- Updated: Compatible with WP 6.5 and  WC 8.7
+- Updated: Update support class
 
-/**1.2.14 – 2023.07.03*/
-– Updated: Compatible with WooCommerce HPOS(COT)
+/**1.2.14 - 2023.07.03*/
+- Updated: Compatible with WooCommerce HPOS(COT)
 
 /** 1.2.13 - *2023.02.21*/
-– Updated: Add 'Virtual reviews' type to review filter at reviews page
+- Updated: Add 'Virtual reviews' type to review filter at reviews page
 
 /** 1.2.12 - *2022.11.19*/
 - Fixed: Add review in all product page with quantity in range & PHP8
 
 /** 1.2.11 - *2022.07.15*/
-– Updated: Pro version URL
+- Updated: Pro version URL
 
 /** 1.2.10 - *2022.07.06*/
 - Changed: Plugin name
@@ -238,16 +241,16 @@ Faview enhances your WooCommerce review system with smart features that make lea
 - Updated: check compatible with WordPress 6.0
 
 /** 1.2.6 - 2022.05.26 **/
-– Updated: Check Pro version active
+- Updated: Check Pro version active
 
 /** 1.2.5 - 2022.03.29 **/
-– Updated: VillaTheme_Support
+- Updated: VillaTheme_Support
 
 /** 1.2.4 - 2022.03.24 **/
-– Updated: Unlimit reviews
+- Updated: Unlimit reviews
 
 /** 1.2.3 - 2022.03.21 **/
-– Updated: VillaTheme_Support
+- Updated: VillaTheme_Support
 
 /**1.2.2 - 2022.02.22 **/
 - Updated: Hook for show variation attributes label
