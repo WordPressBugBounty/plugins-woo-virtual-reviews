@@ -4,7 +4,7 @@
  * Plugin URI: https://villatheme.com/extensions/faview-virtual-reviews-for-woocommerce/
  * Description: Faview - Virtual Reviews for WooCommerce creates and display canned reviews to increase your conversion rate.
  * Author: VillaTheme
- * Version: 2.0.3
+ * Version: 2.0.4
  * Author URI: http://villatheme.com
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -15,7 +15,7 @@
  * Requires at least: 5.0
  * Tested up to: 7.0
  * WC requires at least: 5.0
- * WC tested up to: 10.8
+ * WC tested up to: 11.0
  * Requires PHP: 7.0
  */
 
@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit();
 
 include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 
-define( 'VI_WOO_VIRTUAL_REVIEWS_VERSION', '2.0.3' );
+define( 'VI_WOO_VIRTUAL_REVIEWS_VERSION', '2.0.4' );
 define( 'WVR_PLUGIN_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WVR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 

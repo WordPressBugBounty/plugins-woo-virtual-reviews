@@ -1,33 +1,38 @@
-/**2.0.3 - 2026.06.20**/
+*** Faview - Virtual Reviews for WooCommerce Changelog ***
+
+2026.08.17 - version 2.0.4
+- Updated: Compatible WooCommerce 11.0
+
+2026.06.20 - version 2.0.3
 - Updated: VillaTheme support
 
-/**2.0.2 - 2026.01.20**/
+2026.01.20 - version 2.0.2
 - Updated: Compatible with WP 6.9 and WC 10.4
 - Updated: Update support class
 
-/**2.0.1 - 2025.09.26**/
+2025.09.26 - version 2.0.1
 - Updated: Remove unused filter
 - Updated: Delay select rating function
 
-/**2.0.0 - 2025.03.19**/
+2025.03.19 - version 2.0.0
 - Updated: Remove manual add review feature
 - Updated: Remove manual add reply feature
 
-/**1.2.18 - 2025.01.03**/
+2025.01.03 - version 1.2.18
 - Updated: VillaTheme support
 
-/**1.2.17 - 2024.11.23**/
+2024.11.23 - version 1.2.17
 - Updated: Compatible with WP 6.7 and WC 9.4
 - Updated: Update support class
 
-/**1.2.16 - 2024.06.17**/
+2024.06.17 - version 1.2.16
 - Updated: Compatible with WC 8.9
 
-/**1.2.15 - 2024.04.13**/
+2024.04.13 - version 1.2.15
 - Updated: Compatible with WP 6.5 and  WC 8.7
 - Updated: Update support class
 
-/**1.2.14 - 2023.07.03*/
+2023.07.03 - version 1.2.14
 - Updated: Compatible with WooCommerce HPOS(COT)
 
 /** 1.2.13 - *2023.02.21*/
@@ -47,79 +52,78 @@
 - Updated: Premium version URL
 - Updated: Categories selected by term id
 
-/** 1.2.7 - 2022.06.08**/
+2022.06.08 - version 1.2.7
 - Updated: Home plugin url
 - Updated: check compatible with WordPress 6.0
 
-/** 1.2.6 - 2022.05.26 **/
+2022.05.26 - version 1.2.6
 - Updated: Check Pro version active
 
-/** 1.2.5 - 2022.03.29 **/
+2022.03.29 - version 1.2.5
 - Updated: VillaTheme_Support
 
-/** 1.2.4 - 2022.03.24 **/
+2022.03.24 - version 1.2.4
 - Updated: Unlimit reviews
 
-/** 1.2.3 - 2022.03.21 **/
+2022.03.21 - version 1.2.3
 - Updated: VillaTheme_Support
 
-/**1.2.2 - 2022.02.22 **/
+2022.02.22 - version 1.2.2
 - Updated: Hook for show variation attributes label
 
-/**1.2.1 - 2021.09.18 **/
+2021.09.18 - version 1.2.1
 - Updated: Hook for limit quantity
 
-/**1.2.0 - 2021.09.15 **/
+2021.09.15 - version 1.2.0
 - Updated: Random quantity in range
 
-/**1.1.2.4 - 2021.07.31 **/
+2021.07.31 - version 1.1.2.4
 - Updated: Update support file
 
-/**1.1.2.3 - 2021.06.18 **/
+2021.06.18 - version 1.1.2.3
 - Updated: Update support file
 
-/**1.1.2.2 - 2021.06.12 **/
+2021.06.12 - version 1.1.2.2
 - Fixed: Error with product was removed
 
-/**1.1.2.1 - 2021.06.01 **/
+2021.06.01 - version 1.1.2.1
 - Update: Dashboard notices
 
-**1.1.2- 2021.05.27**
+2021.05.27 - version 1.1.2
 - Fixed: Show purchased icon
 
-**1.1.1- 2021.03.29**
+2021.03.29 - version 1.1.1
 - Fixed: Label row in setting page
 
-**1.1.0- 2021.03.18**
+2021.03.18 - version 1.1.0
 - Updated: Fix 0 review bug
 
-**1.0.5- 2020.09.18**
+2020.09.18 - version 1.0.5
 - Fixed: Comment count
 
-**1.0.3- 2020.04.23**
+2020.04.23 - version 1.0.3
 - Fixed: Rate count, date
 
-**1.0.2.6- 2020.04.23**
+2020.04.23 - version 1.0.2.6
 - Updated: Support file
 
-/**1.0.2.4 - 2019.11.16**/
+2019.11.16 - version 1.0.2.4
 -Updated: Sanitize input data
 
-/**1.0.2.3 - 2019.10.01**/
+2019.10.01 - version 1.0.2.3
 -Updated: Optimize generate reviews
 
-/**1.0.2.2 - 2019.05.24**/
+2019.05.24 - version 1.0.2.2
 - Fixed: Import support file
 
-/**1.0.2 - 2019.05.24**/
+2019.05.24 - version 1.0.2
 -Updated: Auto select rating & first comment
 -Updated: Design purchased label feature
 -Updated: Select style canned desktop, mobile independent
 -Updated: Generate virtual reviews each product by ajax
 
-/**1.0.1 - 2019.04.04**/
+2019.04.04 - version 1.0.1
 - Updated: Class support
 
-/**1.0.0 - 2018.12.26**/
+2018.12.26 - version 1.0.0
 - Released
-

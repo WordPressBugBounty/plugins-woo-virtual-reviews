@@ -26,7 +26,7 @@ define( 'WVR_IMAGES_URL', WVR_PLUGIN_URL . "assets/img/" );
 if ( ! function_exists( 'WooVR\get_pro_button' ) ) {
 	function get_pro_button() {
 		?>
-        <a href="https://1.envato.market/jW36P0" class="button vi-ui yellow small" target="_blank">
+        <a href="https://villatheme.com/extensions/faview-virtual-reviews-for-woocommerce" class="button vi-ui yellow small" target="_blank">
             Upgrade to open this feature
         </a>
 		<?php
@@ -92,7 +92,7 @@ if ( ! is_admin() ) {
 				'support'   => 'https://wordpress.org/support/plugin/woo-virtual-reviews/',
 				'docs'      => 'https://docs.villatheme.com/?item=faview',
 				'review'    => 'https://wordpress.org/support/plugin/woo-virtual-reviews/reviews/?rate=5#rate-response',
-//				'pro_url'   => 'https://1.envato.market/jW36P0',
+				'pro_url'   => 'https://villatheme.com/extensions/faview-virtual-reviews-for-woocommerce',
 				'css'       => WVR_PLUGIN_URL . "assets/css/",
 				'image'     => WVR_PLUGIN_URL . "assets/img/",
 				'slug'      => 'woo-virtual-reviews',
