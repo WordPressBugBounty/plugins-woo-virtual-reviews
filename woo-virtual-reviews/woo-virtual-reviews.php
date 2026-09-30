@@ -13,10 +13,10 @@
  * Copyright 2018-2026 VillaTheme.com. All rights reserved.
  * Requires Plugins: woocommerce
  * Requires at least: 5.0
- * Tested up to: 7.0
+ * Tested up to: 7.1
  * WC requires at least: 5.0
  * WC tested up to: 11.0
- * Requires PHP: 7.0
+ * Requires PHP: 7.4
  */
 
 defined( 'ABSPATH' ) || exit();
@@ -48,7 +48,7 @@ class VirtualReviews_F {
 
 		$environment = new \VillaTheme_Require_Environment( [
 				'plugin_name'     => 'Faview - Virtual Reviews for WooCommerce',
-				'php_version'     => '7.0',
+				'php_version'     => '7.4',
 				'wp_version'      => '5.0',
 				'require_plugins' => [
 					[

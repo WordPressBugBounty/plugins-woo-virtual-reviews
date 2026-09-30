@@ -3,9 +3,9 @@ Contributors: villatheme, mrt3vn
 Donate link: http://www.villatheme.com/donate
 Tags: woocommerce reviews, virtual, reviews, virtual reviews, virtuals comment
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 WC tested up to: 11.0
-Requires PHP: 7.0
+Requires PHP: 7.4
 WC requires at least: 5.0
 Stable tag: trunk
 License: GPL v2 or later
@@ -17,7 +17,7 @@ Faview - Virtual Reviews for WooCommerce generates and displays canned reviews t
 
 Faview enhances your WooCommerce review system with smart features that make leaving reviews easier and more engaging for customers. With predefined review content, canned reviews, and customization options, you can encourage more customer feedback while maintaining a seamless experience.
 
->[Try the Demo](http://new2new.com/?item=faview "Demo Faview Virtual Reviews for WooCommerce") | [Documents](http://docs.villatheme.com/?item=faview "Documents" ) |[Facebook group](https://www.facebook.com/groups/villatheme "VillaTheme")
+>[Try the Demo](http://new2new.com/?item=faview "Demo Faview Virtual Reviews for WooCommerce") | [Documents](http://docs.villatheme.com/?item=faview "Documents" ) | [Premium version](https://villatheme.com/extensions/faview-virtual-reviews-for-woocommerce "Premium version")  | [Facebook group](https://www.facebook.com/groups/villatheme "VillaTheme")
 
 [youtube https://www.youtube.com/watch?v=Xoxdgwv0JDM]
 
