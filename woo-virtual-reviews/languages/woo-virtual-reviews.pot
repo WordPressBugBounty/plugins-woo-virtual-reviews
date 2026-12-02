@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Faview - Virtual Reviews for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-19 02:19+0000\n"
+"POT-Creation-Date: 2026-08-22 09:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -16,104 +16,106 @@ msgstr ""
 "X-Loco-Version: 2.7.1; wp-6.7.2\n"
 "X-Domain: woo-virtual-reviews"
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:208
-msgid "Add review with no comment"
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:209
+msgid "1 product"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:266
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:183
 msgid ""
 "Add your list comments display on front of your website (max = 50 sentences),"
 " example:&#10I like it&#10Best product&#10Shipping fast"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:180
-msgid ""
-"Add your list virtual comments, example:&#10I like it&#10Best "
-"product&#10Shipping fast"
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:152
+msgid "AI Integration"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:172
-msgid "Add your list virtual names, example:&#10Alex&#10Anna&#10Ben"
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:125
+msgid "Auto add multiple/single review for a product or group product by rule."
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:204
-msgid "Assign comment to product group"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:169
-msgid "Author"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:251
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:170
 msgid "Auto fill review"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:244
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:164
 msgid "Auto select 5 star"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:246
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:166
 msgid "Auto select rating 5 star"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:294
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:131
+msgid "Automatically add a review at a specific time."
+msgstr ""
+
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:207
 msgid "Canned background color"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:296
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:209
 msgid "Canned background color for slide style"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:308
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:219
 msgid "Canned background hover color"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:310
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:221
 msgid "Canned background hover color for slide style"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:263
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:180
 msgid "Canned reviews"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:271
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:187
 msgid "Canned style for Desktop"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:282
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:197
 msgid "Canned style for front-end display (width device < 800px)"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:274
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:190
 msgid "Canned style for front-end display (width device > 800px)"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:279
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:194
 msgid "Canned style for Mobile"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:287
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:201
 msgid "Canned text color"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:289
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:203
 msgid "Canned text color for slide style"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:301
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:213
 msgid "Canned text hover color"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:303
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:215
 msgid "Canned text hover color for slide style"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:381
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:286
 msgid "Custom CSS"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:214
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:115
 msgid "Dropdown list"
+msgstr ""
+
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:148
+msgid "Enable and set reply for review."
+msgstr ""
+
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:154
+msgid "Enable and write smart review using Google Gemini or Chat GPT AI."
 msgstr ""
 
 #. Name of the plugin
@@ -126,18 +128,18 @@ msgid ""
 "to increase your conversion rate."
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:141
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:142
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:90
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:91
 msgid "Faview Reviews"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:152
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:153
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:101
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:102
 msgid "Faview Settings"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "http://villatheme.com"
+msgid "https://villatheme.com"
 msgstr ""
 
 #. URI of the plugin
@@ -145,130 +147,118 @@ msgid ""
 "https://villatheme.com/extensions/faview-virtual-reviews-for-woocommerce/"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:181
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:189
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:135
+msgid "Import/Export review"
+msgstr ""
+
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:123
+msgid "Manual review"
+msgstr ""
+
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:301
+msgid "Premium feature"
+msgstr ""
+
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:181
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:190
 msgid "product"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:181
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:189
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:181
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:190
 msgid "products"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:326
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:235
 msgid "Purchased icon"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:360
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:268
 msgid "Purchased icon color"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:361
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:269
 msgid "Purchased icon color for front-end display"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:327
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:236
 msgid "Purchased icon for front-end display"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:427
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:305
 msgid "Purchased label"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:374
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:280
 msgid "Purchased label background color"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:375
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:281
 msgid "Purchased label background color for front-end display"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:367
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:274
 msgid "Purchased label text color"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:368
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:275
 msgid "Purchased label text color for front-end display"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:192
-msgid "Quantity of bought product"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:188
-msgid "Random rating for generate multiple reviews"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/add-multi-reviews.php:59
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:185
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/add-multi-reviews.php:35
 msgid "Rating"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:229
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:398
-msgid "Reply author"
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:146
+msgid "Reply data"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:233
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:406
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:480
-msgid "Reply content"
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:140
+msgid "Review data"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:419
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:298
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:303
 msgid "Review form"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:177
-msgid "Reviews"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:102
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:118
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/display-comment.php:248
 msgid "Sample comments"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:434
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:309
 msgid "Save"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/woo-virtual-reviews.php:81
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:413
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:129
+msgid "Schedule review"
+msgstr ""
+
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:142
+msgid "Set all information of auto/manual review"
+msgstr ""
+
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/woo-virtual-reviews.php:90
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:293
 msgid "Settings"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:257
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:175
 msgid "Show canned reviews"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:321
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:230
 msgid "Show purchased label"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:214
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:116
 msgid "Slide"
 msgstr ""
 
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:196
-msgid "Unique author"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:200
-msgid "Unique comment content"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:225
-msgid "Use for real review"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:221
-msgid "Use for virtual review"
+#: E:/git-checkmate/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/setting-row.php:270
+msgid "Upgrade to open this feature"
 msgstr ""
 
 #. Author of the plugin
 msgid "VillaTheme"
-msgstr ""
-
-#: E:/git-1224/free-version/woo-virtual-reviews/woo-virtual-reviews/includes/admin-settings.php:493
-msgid "Your user role can't edit this option."
 msgstr ""

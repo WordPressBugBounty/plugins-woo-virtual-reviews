@@ -1,10 +1,10 @@
 === Faview - Virtual Reviews for WooCommerce ===
 Contributors: villatheme, mrt3vn
-Donate link: http://www.villatheme.com/donate
+Donate link: https://www.villatheme.com/donate
 Tags: woocommerce reviews, virtual, reviews, virtual reviews, virtuals comment
 Requires at least: 5.0
 Tested up to: 7.1
-WC tested up to: 11.0
+WC tested up to: 11.3.1
 Requires PHP: 7.4
 WC requires at least: 5.0
 Stable tag: trunk
@@ -188,6 +188,12 @@ Faview enhances your WooCommerce review system with smart features that make lea
 2. After adding review
 
 == Changelog ==
+
+2026.12.01 - version 2.0.5
+- Fixed: Purchased label no longer loads unbounded customer orders per review
+- Fixed: Auto fill review works independently of auto select 5 star
+- Fixed: Canned review insert uses textarea APIs instead of sole execCommand
+- Updated: Compatible WooCommerce 11.3.1
 
 2026.08.17 - version 2.0.4
 - Updated: Compatible WooCommerce 11.0

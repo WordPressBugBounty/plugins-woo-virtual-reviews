@@ -1,5 +1,11 @@
 *** Faview - Virtual Reviews for WooCommerce Changelog ***
 
+2026.12.01 - version 2.0.5
+- Fixed: Purchased label no longer loads unbounded customer orders per review
+- Fixed: Auto fill review works independently of auto select 5 star
+- Fixed: Canned review insert uses textarea APIs instead of sole execCommand
+- Updated: Compatible WooCommerce 11.3.1
+
 2026.08.17 - version 2.0.4
 - Updated: Compatible WooCommerce 11.0
 

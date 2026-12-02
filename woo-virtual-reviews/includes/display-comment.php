@@ -13,14 +13,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- Intentional wvr_ / WVR_ / WooVR prefixes.
+
 class Display_Comment {
 
 	protected static $instance = null;
 
-	public static function instance() {
+	/**
+	 * Request-scoped paid order objects keyed by customer id.
+	 *
+	 * @var array<int, array>
+	 */
+	private $customer_orders_cache = array();
 
-		// If the single instance hasn't been set, set it now.
-		if ( null == self::$instance ) {
+	/**
+	 * Request-scoped purchase qty maps keyed by "customer_id:product_id".
+	 *
+	 * @var array<string, array<int, int>>
+	 */
+	private $purchase_qty_cache = array();
+
+	public static function instance() {
+		if ( null === self::$instance ) {
 			self::$instance = new self();
 		}
 
@@ -34,189 +48,328 @@ class Display_Comment {
 	}
 
 	public function enqueue_scripts() {
-		if ( is_product() && is_single() ) {
-			wp_enqueue_style( "wvr-front-comment", WVR_PLUGIN_URL . "assets/css/front-comment.css" . '', '', VI_WOO_VIRTUAL_REVIEWS_VERSION );
-
-			$data                    = Data::instance();
-			$canned_text_color       = $data->get_param( 'canned_text_color' );
-			$canned_bg_color         = $data->get_param( 'canned_bg_color' );
-			$canned_text_hover_color = $data->get_param( 'canned_text_hover_color' );
-			$canned_hover_color      = $data->get_param( 'canned_hover_color' );
-			$purchased_text_color    = $data->get_param( 'purchased_text_color' );
-			$purchased_bg_color      = $data->get_param( 'purchased_bg_color' );
-			$purchased_icon_color    = $data->get_param( 'purchased_icon_color' );
-			$purchased_label_icon    = $data->get_param( 'purchased_label_icon' );
-
-			$custom_css = $data->get_param( 'custom_css' );
-
-			if ( is_array( $custom_css ) ) {
-				$custom_css = implode( '', $custom_css );
-			}
-
-			$custom_css .= ".wvr-customer-pick .wvr-select-sample-cmt{color: {$canned_text_color}; background-color:{$canned_bg_color};}";
-			$custom_css .= ".wvr-customer-pick .wvr-select-sample-cmt:hover{color: {$canned_text_hover_color}; background-color:{$canned_hover_color};}";
-			$custom_css .= ".wvr-product-purchased{color: {$purchased_text_color}; background-color:{$purchased_bg_color};}";
-			$custom_css .= ".wvr-icon-purchased{color: {$purchased_icon_color};}";
-			$custom_css .= ".wvr-icon-purchased:before{content:'\\" . $purchased_label_icon . "'; margin-right:5px}";
-
-			wp_add_inline_style( 'wvr-front-comment', $custom_css );
-
-			wp_enqueue_script( 'fast-comment', WVR_JS_URL . 'front-script.js', array( 'jquery' ), VI_WOO_VIRTUAL_REVIEWS_VERSION, false );
-			$auto_rating   = $data->get_param( 'auto_rating' );
-			$first_comment = $data->get_param( 'auto_fill_review' );
-
-			wp_localize_script( 'fast-comment', 'php_js',
-				array(
-					'auto_rating'   => $auto_rating,
-					'first_comment' => $first_comment
-				) );
-
+		if ( ! is_product() ) {
+			return;
 		}
+
+		$suffix = WP_DEBUG ? '' : '.min';
+		wp_enqueue_style( 'wvr-front-comment', WVR_PLUGIN_URL . 'assets/css/front-comment' . $suffix . '.css', array(), VI_WOO_VIRTUAL_REVIEWS_VERSION );
+
+		$data = Data::instance();
+
+		$canned_text_color       = $this->sanitize_color( $data->get_param( 'canned_text_color' ), '#000000' );
+		$canned_bg_color         = $this->sanitize_color( $data->get_param( 'canned_bg_color' ), '#dddddd' );
+		$canned_text_hover_color = $this->sanitize_color( $data->get_param( 'canned_text_hover_color' ), '#ffffff' );
+		$canned_hover_color      = $this->sanitize_color( $data->get_param( 'canned_hover_color' ), '#ff0000' );
+		$purchased_text_color    = $this->sanitize_color( $data->get_param( 'purchased_text_color' ), '#000000' );
+		$purchased_bg_color      = $this->sanitize_color( $data->get_param( 'purchased_bg_color' ), '#eeeeee' );
+		$purchased_icon_color    = $this->sanitize_color( $data->get_param( 'purchased_icon_color' ), '#000000' );
+		$purchased_label_icon    = $data->get_param( 'purchased_label_icon' );
+		$allowed_icons           = array_keys( Data::get_icons() );
+
+		if ( ! in_array( $purchased_label_icon, $allowed_icons, true ) ) {
+			$purchased_label_icon = 'e900';
+		}
+
+		$custom_css = $data->get_param( 'custom_css' );
+		if ( is_array( $custom_css ) ) {
+			$custom_css = implode( '', $custom_css );
+		}
+		$custom_css = wp_strip_all_tags( (string) $custom_css );
+
+		$custom_css .= ".wvr-customer-pick .wvr-select-sample-cmt{color: {$canned_text_color}; background-color:{$canned_bg_color};}";
+		$custom_css .= ".wvr-customer-pick .wvr-select-sample-cmt:hover{color: {$canned_text_hover_color}; background-color:{$canned_hover_color};}";
+		$custom_css .= ".wvr-product-purchased{color: {$purchased_text_color}; background-color:{$purchased_bg_color};}";
+		$custom_css .= ".wvr-icon-purchased{color: {$purchased_icon_color};}";
+		if ( 'no_icon' !== $purchased_label_icon && '' !== $purchased_label_icon ) {
+			$custom_css .= '.wvr-icon-purchased:before{content:"\\' . $purchased_label_icon . '"; margin-right:5px}';
+		}
+
+		wp_add_inline_style( 'wvr-front-comment', $custom_css );
+
+		wp_enqueue_script( 'wvr-front-script', WVR_PLUGIN_URL . 'assets/js/front-script' . $suffix . '.js', array( 'jquery' ), VI_WOO_VIRTUAL_REVIEWS_VERSION, true );
+		wp_localize_script(
+			'wvr-front-script',
+			'wvrFrontParams',
+			array(
+				'auto_rating'   => Data::is_enabled( $data->get_param( 'auto_rating' ) ) ? '1' : '',
+				'first_comment' => (string) $data->get_param( 'auto_fill_review' ),
+			)
+		);
 	}
 
 	public function sv_add_wc_review_notes( $review_form ) {
-		// Shown to all reviewers below "Your Review" field
 		$data                 = Data::instance();
 		$sample_cmts          = $data->get_param( 'cmt_frontend' );
-		$show_canned          = $data->get_param( 'show_canned' );
+		$show_canned          = Data::is_enabled( $data->get_param( 'show_canned' ) );
 		$canned_style_desktop = $data->get_param( 'canned_style_desktop' );
 		$canned_style_mobile  = $data->get_param( 'canned_style_mobile' );
-		$text_slide_desktop   = $text_select_desktop = $text_slide_mobile = $text_select_mobile = '';
+
 		if ( is_array( $sample_cmts ) && isset( $sample_cmts['default'] ) ) {
 			$sample_cmts = $sample_cmts['default'];
 		}
-
-		if ( $show_canned ) {
-			if ( $canned_style_desktop == 'slide' ) {
-				foreach ( $sample_cmts as $sample_cmt ) {
-					$text_slide_desktop .= "<span class='wvr-select-sample-cmt' data-value='" . esc_attr( stripslashes( $sample_cmt ) ) . "'>" . esc_html( stripslashes( $sample_cmt ) ) . "</span>";
-				}
-				$review_form['comment_notes_after'] = '<div class="wvr-customer-sample-cmt wvr-desktop-style">';
-				$review_form['comment_notes_after'] .= '<div style="display: flex"><div class="wvr-customer-pick">' . $text_slide_desktop . '</div>';
-				$review_form['comment_notes_after'] .= '<span class="wvr-clear-comment wvr-icon-bin"></span></div></div>';
-			} elseif ( $canned_style_desktop == 'select' ) {
-				foreach ( $sample_cmts as $sample_cmt ) {
-					$text_select_desktop .= "<option value='" . esc_attr( $sample_cmt ) . "'>" . esc_html( stripslashes( $sample_cmt ) ) . "</option>";
-				}
-				$review_form['comment_notes_after'] = '<div class="wvr-customer-sample-cmt wvr-desktop-style">';
-				$review_form['comment_notes_after'] .= '<div style="display: flex"><select class="wvr-customer-select"><option value="">' . __( "Sample comments", "woo-virtual-reviews" ) . '</option>' . $text_select_desktop . '</select>';
-				$review_form['comment_notes_after'] .= '<span class="wvr-clear-comment wvr-icon-bin"></span></div></div>';
-			}
-
-			if ( $canned_style_mobile == 'slide' ) {
-				foreach ( $sample_cmts as $sample_cmt ) {
-					$text_slide_mobile .= "<span class='wvr-select-sample-cmt' data-value='" . esc_attr( stripslashes( $sample_cmt ) ) . "'>" . esc_html( stripslashes( $sample_cmt ) ) . "</span>";
-				}
-				$review_form['comment_notes_after'] .= '<div class="wvr-customer-sample-cmt wvr-mobile-style">';
-				$review_form['comment_notes_after'] .= '<div style="display: flex"><div class="wvr-customer-pick">' . $text_slide_mobile . '</div>';
-				$review_form['comment_notes_after'] .= '<span class="wvr-clear-comment wvr-icon-bin"></span></div></div>';
-			} elseif ( $canned_style_mobile == 'select' ) {
-				foreach ( $sample_cmts as $sample_cmt ) {
-					$text_select_mobile .= "<option value='" . esc_attr( $sample_cmt ) . "'>" . esc_html( stripslashes( $sample_cmt ) ) . "</option>";
-				}
-				$review_form['comment_notes_after'] .= '<div class="wvr-customer-sample-cmt wvr-mobile-style">';
-				$review_form['comment_notes_after'] .= '<div style="display: flex"><select class="wvr-customer-select"><option value="">' . __( "Sample comments", "woo-virtual-reviews" ) . '</option>' . $text_select_mobile . '</select>';
-				$review_form['comment_notes_after'] .= '<span class="wvr-clear-comment wvr-icon-bin"></span></div></div>';
-			}
+		if ( ! is_array( $sample_cmts ) ) {
+			$sample_cmts = array();
 		}
+
+		if ( ! $show_canned || empty( $sample_cmts ) ) {
+			return $review_form;
+		}
+
+		$review_form['comment_notes_after'] = $review_form['comment_notes_after'] ?? '';
+		$review_form['comment_notes_after'] .= $this->render_canned_block( $sample_cmts, $canned_style_desktop, 'wvr-desktop-style' );
+		$review_form['comment_notes_after'] .= $this->render_canned_block( $sample_cmts, $canned_style_mobile, 'wvr-mobile-style' );
 
 		return $review_form;
 	}
 
 	public function show_comments( $comment ) {
-
-		if ( $comment->comment_type !== 'review' ) {
+		if ( ! is_object( $comment ) || 'review' !== $comment->comment_type ) {
 			return;
 		}
 
-		$show_purchased_label = Data::instance()->get_param( 'show_purchased_label' );
-		if ( $show_purchased_label ) {
-			global $product;
-			$current_id        = $product->get_id();
-			$comment_author_id = $comment->user_id;
-			$string            = '';
-
-			if ( $comment_author_id > 0 ) { //real cmt
-				$arg = array(
-					'limit'      => - 1,
-					'meta_key'   => '_customer_user',// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-					'meta_value' => $comment_author_id,// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-					'post_type'  => wc_get_order_types(),
-					'status'     => array_keys( wc_get_is_paid_statuses() ),
-					//array_keys( wc_get_is_paid_statuses() , array( 'completed', 'on-hold', 'processing', 'cancelled' ))
-				);
-
-				$orders = wc_get_orders( $arg );
-
-				if ( empty( $orders ) ) {
-					return;
-				}
-
-				$result = array();
-
-				foreach ( $orders as $order ) {
-					foreach ( $order->get_items() as $item ) {
-						$data = $item->get_data();
-						if ( $current_id == $data['product_id'] ) {
-							if ( $product->is_type( 'variable' ) && $data['variation_id'] != 0 ) {
-								if ( ! isset( $result[ $data['variation_id'] ] ) ) {
-									$result[ $data['variation_id'] ] = 0;
-								}
-								$result[ $data['variation_id'] ] += $data['quantity'];
-							} else {
-								if ( ! isset( $result[ $data['product_id'] ] ) ) {
-									$result[ $data['product_id'] ] = 0;
-								}
-								$result[ $data['product_id'] ] += $data['quantity'];
-							}
-						}
-					}
-				}
-
-				if ( $product->is_type( 'variable' ) ) {
-					foreach ( $result as $var_id => $qty ) {
-						$var    = wc_get_product( $var_id );
-						$attrs  = apply_filters( 'wvr-variation-label', wc_get_formatted_variation( $var->get_variation_attributes(), true ) );
-						if ( empty( $attrs ) ) {
-							$unit   = $qty > 1 ? esc_html__( 'products', 'woo-virtual-reviews' ) : esc_html__( 'product', 'woo-virtual-reviews' );
-							$string .= ( "<span class='wvr-product-purchased'>" . $qty . " " . $unit . "</span>" );
-                        } else {
-							$string .= ( "<span class='wvr-product-purchased'>" . $attrs . " x " . $qty . "</span>" );
-						}
-					}
-				} else {
-					foreach ( $result as $qty ) {
-						$unit   = $qty > 1 ? esc_html__( 'products', 'woo-virtual-reviews' ) : esc_html__( 'product', 'woo-virtual-reviews' );
-						$string .= ( "<span class='wvr-product-purchased'>" . $qty . " " . $unit . "</span>" );
-					}
-				}
-			} else { //virtual cmt
-
-				$comment_id = $comment->comment_ID;
-
-				if ( $product->is_type( 'variable' ) ) {
-					$var_id = get_comment_meta( $comment_id, 'wvr_variation', true );
-					if ( isset( $var_id ) && is_numeric( $var_id ) ) {
-						$var = wc_get_product( $var_id );
-						if ( is_object( $var ) ) {
-							$attrs  = apply_filters( 'wvr-variation-label', wc_get_formatted_variation( $var->get_variation_attributes(), true ) );
-							$string .= ( "<span class='wvr-product-purchased'>" . $attrs . " x 1</span>" );
-						}
-					}
-				} else {
-					$string .= ( "<span class='wvr-product-purchased'> 1 product</span>" );
-				}
-			}
-
-			if ( $string ) {
-				?>
-                <div class="wvr-comments-group">
-                    <i class="wvr-icon-purchased wvr-purchased-format"> </i>
-					<?php echo wp_kses_post( $string ) ?>
-                </div>
-				<?php
-			}
-
+		if ( ! Data::is_enabled( Data::instance()->get_param( 'show_purchased_label' ) ) ) {
+			return;
 		}
+
+		global $product;
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+
+		$comment_author_id = (int) $comment->user_id;
+		$string            = '';
+
+		if ( $comment_author_id > 0 ) {
+			$string = $this->build_logged_in_purchased_label( $comment_author_id, $product );
+		} else {
+			$string = $this->build_guest_purchased_label( $comment, $product );
+		}
+
+		if ( $string ) {
+			?>
+            <div class="wvr-comments-group">
+                <i class="wvr-icon-purchased wvr-purchased-format"> </i>
+				<?php echo wp_kses( $string, array( 'span' => array( 'class' => true ) ) ); ?>
+            </div>
+			<?php
+		}
+	}
+
+	/**
+	 * Guest / virtual review label: no order queries.
+	 *
+	 * @param object      $comment Comment object.
+	 * @param \WC_Product $product Product.
+	 * @return string
+	 */
+	private function build_guest_purchased_label( $comment, $product ) {
+		$string = '';
+
+		if ( $product->is_type( 'variable' ) ) {
+			$var_id = get_comment_meta( (int) $comment->comment_ID, 'wvr_variation', true );
+			if ( is_numeric( $var_id ) ) {
+				$var = wc_get_product( $var_id );
+				if ( $var instanceof \WC_Product_Variation ) {
+					$attrs = wc_get_formatted_variation( $var->get_variation_attributes(), true );
+					$attrs = apply_filters( 'wvr_variation_label', $attrs, $var );
+					$attrs = apply_filters( 'wvr-variation-label', $attrs, $var );
+					if ( $attrs ) {
+						$string .= '<span class="wvr-product-purchased">' . esc_html( $attrs . ' x 1' ) . '</span>';
+					}
+				}
+			}
+		} else {
+			$string .= '<span class="wvr-product-purchased"> ' . esc_html__( '1 product', 'woo-virtual-reviews' ) . '</span>';
+		}
+
+		return $string;
+	}
+
+	/**
+	 * Logged-in purchased label using bounded, cached lookups.
+	 *
+	 * @param int         $customer_id Customer user id.
+	 * @param \WC_Product $product     Product.
+	 * @return string
+	 */
+	private function build_logged_in_purchased_label( $customer_id, $product ) {
+		$result = $this->get_purchased_quantities( $customer_id, $product );
+		if ( empty( $result ) ) {
+			return '';
+		}
+
+		$string = '';
+
+		if ( $product->is_type( 'variable' ) ) {
+			$rendered = false;
+			foreach ( $result as $var_id => $qty ) {
+				$var = wc_get_product( (int) $var_id );
+				if ( ! $var instanceof \WC_Product_Variation ) {
+					continue;
+				}
+				$attrs = wc_get_formatted_variation( $var->get_variation_attributes(), true );
+				$attrs = apply_filters( 'wvr_variation_label', $attrs, $var );
+				$attrs = apply_filters( 'wvr-variation-label', $attrs, $var );
+				$qty   = absint( $qty );
+				if ( empty( $attrs ) ) {
+					$unit    = $qty > 1 ? __( 'products', 'woo-virtual-reviews' ) : __( 'product', 'woo-virtual-reviews' );
+					$string .= '<span class="wvr-product-purchased">' . esc_html( $qty . ' ' . $unit ) . '</span>';
+				} else {
+					$string .= '<span class="wvr-product-purchased">' . esc_html( $attrs . ' x ' . $qty ) . '</span>';
+				}
+				$rendered = true;
+			}
+			if ( ! $rendered ) {
+				$qty    = absint( array_sum( $result ) );
+				$qty    = $qty > 0 ? $qty : 1;
+				$unit   = $qty > 1 ? __( 'products', 'woo-virtual-reviews' ) : __( 'product', 'woo-virtual-reviews' );
+				$string = '<span class="wvr-product-purchased">' . esc_html( $qty . ' ' . $unit ) . '</span>';
+			}
+		} else {
+			foreach ( $result as $qty ) {
+				$qty    = absint( $qty );
+				$unit   = $qty > 1 ? __( 'products', 'woo-virtual-reviews' ) : __( 'product', 'woo-virtual-reviews' );
+				$string .= '<span class="wvr-product-purchased">' . esc_html( $qty . ' ' . $unit ) . '</span>';
+			}
+		}
+
+		return $string;
+	}
+
+	/**
+	 * Aggregated purchased quantities for a customer + product (request-cached).
+	 *
+	 * @param int         $customer_id Customer user id.
+	 * @param \WC_Product $product     Product.
+	 * @return array<int, int> Map of product or variation id => quantity.
+	 */
+	private function get_purchased_quantities( $customer_id, $product ) {
+		$product_id = (int) $product->get_id();
+		$cache_key  = $customer_id . ':' . $product_id;
+
+		if ( isset( $this->purchase_qty_cache[ $cache_key ] ) ) {
+			return $this->purchase_qty_cache[ $cache_key ];
+		}
+
+		$email = '';
+		$user  = get_userdata( $customer_id );
+		if ( $user && ! empty( $user->user_email ) ) {
+			$email = $user->user_email;
+		}
+
+		if ( ! wc_customer_bought_product( $email, $customer_id, $product_id ) ) {
+			$this->purchase_qty_cache[ $cache_key ] = array();
+
+			return array();
+		}
+
+		$orders = $this->get_bounded_customer_orders( $customer_id );
+		$result = array();
+
+		foreach ( $orders as $order ) {
+			if ( ! $order instanceof \WC_Order ) {
+				continue;
+			}
+			foreach ( $order->get_items() as $item ) {
+				if ( ! $item instanceof \WC_Order_Item_Product ) {
+					continue;
+				}
+				if ( $product_id !== (int) $item->get_product_id() ) {
+					continue;
+				}
+				if ( $product->is_type( 'variable' ) && $item->get_variation_id() ) {
+					$var_id = (int) $item->get_variation_id();
+					if ( ! isset( $result[ $var_id ] ) ) {
+						$result[ $var_id ] = 0;
+					}
+					$result[ $var_id ] += (int) $item->get_quantity();
+				} else {
+					$pid = (int) $item->get_product_id();
+					if ( ! isset( $result[ $pid ] ) ) {
+						$result[ $pid ] = 0;
+					}
+					$result[ $pid ] += (int) $item->get_quantity();
+				}
+			}
+		}
+
+		// Bought (lookup table) but outside the recent order window: simple fallback.
+		if ( empty( $result ) ) {
+			$result[ $product_id ] = 1;
+		}
+
+		$this->purchase_qty_cache[ $cache_key ] = $result;
+
+		return $result;
+	}
+
+	/**
+	 * Recent paid orders for a customer (bounded, request-cached).
+	 *
+	 * @param int $customer_id Customer user id.
+	 * @return array
+	 */
+	private function get_bounded_customer_orders( $customer_id ) {
+		if ( isset( $this->customer_orders_cache[ $customer_id ] ) ) {
+			return $this->customer_orders_cache[ $customer_id ];
+		}
+
+		$orders = wc_get_orders(
+			array(
+				'limit'       => 30,
+				'customer_id' => $customer_id,
+				'status'      => array_keys( wc_get_is_paid_statuses() ),
+				'return'      => 'objects',
+				'orderby'     => 'date',
+				'order'       => 'DESC',
+			)
+		);
+
+		if ( ! is_array( $orders ) ) {
+			$orders = array();
+		}
+
+		$this->customer_orders_cache[ $customer_id ] = $orders;
+
+		return $orders;
+	}
+
+	private function render_canned_block( $sample_cmts, $style, $wrapper_class ) {
+		$html = '';
+
+		if ( 'slide' === $style ) {
+			$items = '';
+			foreach ( $sample_cmts as $sample_cmt ) {
+				if ( ! is_scalar( $sample_cmt ) ) {
+					continue;
+				}
+				$sample_cmt = stripslashes( (string) $sample_cmt );
+				$items     .= '<span class="wvr-select-sample-cmt" data-value="' . esc_attr( $sample_cmt ) . '">' . esc_html( $sample_cmt ) . '</span>';
+			}
+			$html .= '<div class="wvr-customer-sample-cmt ' . esc_attr( $wrapper_class ) . '">';
+			$html .= '<div style="display: flex"><div class="wvr-customer-pick">' . $items . '</div>';
+			$html .= '<span class="wvr-clear-comment wvr-icon-bin"></span></div></div>';
+		} elseif ( 'select' === $style ) {
+			$items = '';
+			foreach ( $sample_cmts as $sample_cmt ) {
+				if ( ! is_scalar( $sample_cmt ) ) {
+					continue;
+				}
+				$sample_cmt = stripslashes( (string) $sample_cmt );
+				$items     .= '<option value="' . esc_attr( $sample_cmt ) . '">' . esc_html( $sample_cmt ) . '</option>';
+			}
+			$html .= '<div class="wvr-customer-sample-cmt ' . esc_attr( $wrapper_class ) . '">';
+			$html .= '<div style="display: flex"><select class="wvr-customer-select"><option value="">' . esc_html__( 'Sample comments', 'woo-virtual-reviews' ) . '</option>' . $items . '</select>';
+			$html .= '<span class="wvr-clear-comment wvr-icon-bin"></span></div></div>';
+		}
+
+		return $html;
+	}
+
+	private function sanitize_color( $color, $default ) {
+		$color = sanitize_hex_color( is_string( $color ) ? $color : '' );
+
+		return $color ? $color : $default;
 	}
 }
